@@ -863,6 +863,8 @@ def process_set_as_link_property_ref(
 
         if link_rvar is None:
             src_rvar = get_set_rvar(ir_source, ctx=newctx)
+            while irutils.is_trivial_select(link_prefix.expr):
+                link_prefix = link_prefix.expr.result
             assert irutils.is_set_instance(link_prefix, irast.Pointer), (
                 f'projecting lprop on {link_prefix.expr}')
             link_rvar = relctx.new_pointer_rvar(

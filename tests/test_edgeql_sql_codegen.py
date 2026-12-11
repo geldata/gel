@@ -95,6 +95,12 @@ class TestEdgeQLSQLCodegen(tb.BaseEdgeQLCompilerTest):
     def test_codegen_no_self_join_multi(self):
         self.no_self_join_test("SELECT Issue.watchers.name", ["User"])
 
+    def test_codegen_splat_shaped_link(self):
+        sql = self._compile("""
+            select Issue { owner := .owner { * } { * } }
+        """)
+        self.assertIn('"note_serialized~', sql)
+
     def no_optional_test(self, query):
         sql = self._compile(query)
 
